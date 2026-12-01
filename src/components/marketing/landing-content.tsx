@@ -62,11 +62,6 @@ export function LandingContent() {
         aria-labelledby="hero-title"
       >
         <div className="max-w-2xl space-y-6">
-          <p className="hero-eyebrow">
-            <ShieldCheck className="size-3.5" aria-hidden="true" />
-            {t(locale, "landing.privateChip")}
-          </p>
-
           <h1 id="hero-title" className="hero-display">
             {t(locale, "landing.heroTitleBefore")}{" "}
             <span className="hero-display-accent">{t(locale, "landing.heroTitleAccent")}</span>
@@ -170,7 +165,7 @@ export function LandingContent() {
         </div>
       </section>
 
-      <footer className="relative z-10 border-t border-border">
+      <footer className="relative z-10 border-t border-border" style={{ background: "var(--background)" }}>
         <div className="mx-auto flex w-full max-w-6xl items-center justify-center gap-2 px-5 py-6 text-xs text-fog sm:px-8">
           <img src="/monmag-logo.png" alt="MonMag" width={20} height={20} className="h-5 w-5 object-contain" />
           <p>@ MonMag, 2026</p>

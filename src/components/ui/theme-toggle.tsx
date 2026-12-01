@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
+import { motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { useClientLocale } from "@/lib/client-locale";
 import { t, type Locale } from "@/lib/i18n";
@@ -26,9 +27,9 @@ function useMounted(): boolean {
 /**
  * Day/night switch built on next-themes.
  *
- * The first paint uses a generic label because the resolved theme is only
- * known on the client. Mounting flips the label and knob to the real state,
- * which keeps server and client markup identical during hydration.
+ * Adapted from the Watermelon "Switch Mode" animated toggle (spring knob +
+ * sliding icons) and recolored to match MonMag (brand blue knob, muted track,
+ * border tokens). Smaller footprint than the original large variant.
  */
 export function ThemeToggle({ locale, className }: ThemeToggleProps) {
   const browserLocale = useClientLocale();
@@ -42,42 +43,85 @@ export function ThemeToggle({ locale, className }: ThemeToggleProps) {
     mounted ? themeActionKey(resolvedTheme) : "theme.toggleAria",
   );
 
+  const width = 64;
+  const height = 36;
+  const knob = height - 4; // border-2 on knob, slight bleed like original
+  const iconSize = Math.round(height * 0.42);
+
+  if (!mounted) {
+    return (
+      <div
+        className={cn("rounded-full border border-border bg-muted", className)}
+        style={{ width, height }}
+        aria-hidden="true"
+      />
+    );
+  }
+
   return (
-    <button
+    <motion.button
       type="button"
       aria-label={label}
-      aria-pressed={mounted ? isDark : undefined}
+      aria-pressed={isDark}
       title={label}
       data-state={isDark ? "dark" : "light"}
-      onClick={() => {
-        if (mounted) setTheme(isDark ? "light" : "dark");
-      }}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
       className={cn(
-        "relative inline-flex h-9 w-16 shrink-0 items-center rounded-full border border-border bg-muted px-1 text-muted-foreground transition-colors hover:border-brand/60 hover:text-foreground",
+        "relative inline-flex shrink-0 items-center rounded-full border-2 transition-colors",
+        "border-border hover:border-brand/60",
         className,
       )}
+      style={{ width, height }}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "absolute left-1 top-1 size-7 rounded-full bg-brand inset-control transition-transform duration-300 ease-out",
-          isDark ? "translate-x-7" : "translate-x-0",
-        )}
+      {/* TRACK */}
+      <motion.div
+        className="absolute inset-0 rounded-full"
+        animate={{ backgroundColor: isDark ? "var(--muted)" : "var(--surface)" }}
+        transition={{ duration: 0.4 }}
       />
-      <Sun
-        aria-hidden="true"
-        className={cn(
-          "relative z-10 size-3.5 transition-colors",
-          !mounted || !isDark ? "text-brand-foreground" : "text-muted-foreground",
-        )}
+
+      {/* SLIDING KNOB (MonMag brand blue) */}
+      <motion.div
+        layout
+        layoutId="monmag-switch-knob"
+        transition={{ type: "spring", stiffness: 260, damping: 20 }}
+        className="absolute z-20 rounded-full border-2"
+        style={{
+          width: knob,
+          height: knob,
+          top: 2,
+          right: isDark ? 2 : undefined,
+          left: isDark ? undefined : 2,
+          backgroundColor: "var(--brand)",
+          borderColor: "var(--brand-foreground)",
+        }}
       />
-      <Moon
-        aria-hidden="true"
-        className={cn(
-          "relative z-10 ml-auto size-3.5 transition-colors",
-          isDark ? "text-brand-foreground" : "text-muted-foreground",
-        )}
-      />
-    </button>
+
+      {/* SUN */}
+      <motion.div
+        className="relative z-30 flex items-center justify-center"
+        style={{ width: height, height }}
+        animate={{ rotate: isDark ? 45 : 0 }}
+      >
+        <Sun
+          aria-hidden="true"
+          style={{ width: iconSize, height: iconSize }}
+          className={cn("transition-colors duration-200", isDark ? "text-muted-foreground" : "text-brand-foreground")}
+        />
+      </motion.div>
+
+      {/* MOON */}
+      <motion.div
+        className="relative z-30 ml-auto flex items-center justify-center"
+        style={{ width: height, height }}
+        animate={{ rotate: isDark ? 0 : 15 }}
+      >
+        <Moon
+          aria-hidden="true"
+          style={{ width: iconSize, height: iconSize }}
+          className={cn("transition-colors duration-200", isDark ? "text-foreground" : "text-muted-foreground")}
+        />
+      </motion.div>
+    </motion.button>
   );
 }
