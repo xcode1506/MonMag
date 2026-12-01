@@ -15,7 +15,7 @@ const SaaSCard = React.forwardRef<HTMLDivElement, SaaSCardProps>(
       ref={ref}
       data-slot="card"
       className={cn(
-        "vault-panel rounded-3xl border border-border bg-card text-card-foreground shadow-[0_2px_20px_rgba(0,0,0,0.06)]",
+        "vault-panel rounded-lg border border-border bg-card text-card-foreground shadow-sm",
         "transition-all duration-200",
         interactive && "hover:-translate-y-0.5 hover:shadow-md focus-within:ring-2 focus-within:ring-ring",
         "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
