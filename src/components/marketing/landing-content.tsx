@@ -39,28 +39,28 @@ export function LandingContent() {
 
   return (
     <div className="landing-page">
+      <header className="landing-masthead relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8" style={{ background: "var(--background)", borderBottom: "none" }}>
+        <Link href="/" className="group flex items-center gap-3">
+          <img src="/monmag-logo.png" alt="MonMag" width={32} height={32} className="system-seal" />
+          <span className="block font-display text-xl font-semibold leading-none tracking-[-0.02em]">
+            MonMag
+          </span>
+        </Link>
+        <nav
+          aria-label={t(locale, "landing.accountNavAria")}
+          className="flex items-center gap-2 sm:gap-3"
+        >
+          <ThemeToggle />
+          <Button asChild variant="ghost" className="min-h-11">
+            <Link href="/sign-in">{t(locale, "landing.navSignIn")}</Link>
+          </Button>
+        </nav>
+      </header>
+
       <section
         className="hero-grid relative z-10 mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 lg:py-16"
         aria-labelledby="hero-title"
       >
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <Link href="/" className="group flex items-center gap-3">
-            <img src="/monmag-logo.png" alt="MonMag" width={32} height={32} className="system-seal" />
-            <span className="block font-display text-xl font-semibold leading-none tracking-[-0.02em]">
-              MonMag
-            </span>
-          </Link>
-          <nav
-            aria-label={t(locale, "landing.accountNavAria")}
-            className="flex items-center gap-2 sm:gap-3"
-          >
-            <ThemeToggle />
-            <Button asChild variant="ghost" className="min-h-11">
-              <Link href="/sign-in">{t(locale, "landing.navSignIn")}</Link>
-            </Button>
-          </nav>
-        </div>
-
         <div className="max-w-2xl space-y-6">
           <p className="hero-eyebrow">
             <ShieldCheck className="size-3.5" aria-hidden="true" />
