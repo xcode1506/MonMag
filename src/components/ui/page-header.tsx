@@ -9,14 +9,6 @@ interface PageHeaderProps {
 export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
     <header className="page-masthead">
-      <p className="masthead-kicker">
-        <span className="system-seal" aria-hidden="true">
-          MM
-        </span>
-        <span>MonMag</span>
-        <span aria-hidden="true">/</span>
-        <span>{title}</span>
-      </p>
       <div className="masthead-body">
         <div className="masthead-heading">
           <h1 className="masthead-title">{title}</h1>
