@@ -76,21 +76,21 @@ export function CashflowChart({
             type="monotone"
             dataKey="income"
             name={t(locale, "dashboard.income")}
-            stroke="var(--positive)"
-            fill="var(--positive)"
+            stroke="var(--brand)"
+            fill="var(--brand)"
             fillOpacity={0.16}
             strokeWidth={2}
-            isAnimationActive={true} animationDuration={900} animationEasing="ease-out"
+            isAnimationActive={false}
           />
           <Area
             type="monotone"
             dataKey="expense"
             name={t(locale, "dashboard.expense")}
-            stroke="var(--negative)"
-            fill="var(--negative)"
+            stroke="var(--brand-accent)"
+            fill="var(--brand-accent)"
             fillOpacity={0.12}
             strokeWidth={2}
-            isAnimationActive={true} animationDuration={900} animationEasing="ease-out"
+            isAnimationActive={false}
           />
         </AreaChart>
       </ResponsiveContainer>
@@ -143,7 +143,7 @@ export function NetTrendChart({
               strokeWidth={2}
               dot={{ r: 3, fill: "var(--brand)", stroke: "var(--card)" }}
               activeDot={{ r: 5 }}
-              isAnimationActive={true} animationDuration={900} animationEasing="ease-out"
+              isAnimationActive={false}
             />
           </LineChart>
         </ResponsiveContainer>
@@ -203,7 +203,7 @@ export function CategoryRankingChart({
               cursor={{ fill: "var(--brand-soft)" }}
               formatter={(value) => format(value)}
             />
-            <Bar dataKey="value" radius={[0, 4, 4, 0]} isAnimationActive={true} animationDuration={900} animationEasing="ease-out">
+            <Bar dataKey="value" radius={[0, 4, 4, 0]} isAnimationActive={false}>
               {data.map((slice) => (
                 <Cell key={slice.name} fill={slice.color} />
               ))}
@@ -212,7 +212,7 @@ export function CategoryRankingChart({
         </ResponsiveContainer>
       </div>
       <div className="category-breakdown grid gap-2 sm:grid-cols-2">
-        <p className="col-span-full flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        <p className="col-span-full flex items-center justify-between gap-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           <span>{t(locale, "reports.byCategory")}</span>
           <span>{t(locale, "dashboard.share")}</span>
         </p>
