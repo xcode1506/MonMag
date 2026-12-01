@@ -773,6 +773,7 @@ body {
   /* hero animated chart demo */
   .console-preview-panel.hero-chart-panel {
     padding: clamp(1rem, 3vw, 1.5rem);
+    box-shadow: 0 12px 40px rgba(23, 70, 209, 0.18), 0 4px 12px rgba(23, 70, 209, 0.08);
   }
 
   .hero-chart-header {

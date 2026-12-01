@@ -116,16 +116,16 @@ export function LandingContent() {
     </section>
 
       <section
-        className="midnight-band-alt relative z-10 border-t border-border"
+        className="midnight-band relative z-10"
         aria-labelledby="features-title"
       >
         <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
           <div className="mb-8 max-w-2xl">
-            <p className="eyebrow">{t(locale, "landing.workspaceEyebrow")}</p>
-            <h2 id="features-title" className="section-title mt-3">
+            <p className="eyebrow" style={{ color: "var(--brand)" }}>{t(locale, "landing.workspaceEyebrow")}</p>
+            <h2 id="features-title" className="section-title mt-3" style={{ color: "var(--brand)" }}>
               {t(locale, "landing.featuresTitle")}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-fog sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: "var(--brand)" }}>
               {t(locale, "landing.featuresLead")}
             </p>
           </div>
