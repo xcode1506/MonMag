@@ -7,8 +7,6 @@ import {
   CategoryRankingChart,
   NetTrendChart,
 } from "@/components/charts/charts";
-import { AccountsCarousel } from "@/components/dashboard/accounts-carousel";
-import { DetailCarousel } from "@/components/ui/detail-carousel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -151,7 +149,7 @@ async function DashboardContent() {
         />
       </section>
 
-      {/* Chart grid: Cashflow full-width, then Net flow + Category rank */}
+      {/* Cashflow full-width */}
       <SaaSCard>
         <SaaSCardHeader>
           <SaaSCardTitle>{t(locale, "dashboard.cashflow")}</SaaSCardTitle>
@@ -179,6 +177,7 @@ async function DashboardContent() {
         </SaaSCardContent>
       </SaaSCard>
 
+      {/* Net flow + Category rank */}
       <div className="grid gap-6 lg:grid-cols-2">
         <SaaSCard>
           <SaaSCardHeader>
@@ -223,7 +222,7 @@ async function DashboardContent() {
         </SaaSCard>
       </div>
 
-      {/* Budgets & Goals */}
+      {/* Budgets + Goals (normal grid, not carousel) */}
       <div className="grid gap-6 lg:grid-cols-2">
         <SaaSCard>
           <SaaSCardHeader className="flex-row items-center justify-between">
@@ -234,7 +233,7 @@ async function DashboardContent() {
           </SaaSCardHeader>
           <SaaSCardContent>
             {data.budgets.length ? (
-              <DetailCarousel ariaLabel={t(locale, "nav.budgets")} itemClassName="w-[88%] sm:w-[85%] lg:w-[85%]">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {data.budgets.map((budget) => (
                   <div key={budget.id} className="h-full space-y-3 rounded-lg border border-border bg-card/50 p-4">
                     <div className="flex items-center justify-between gap-3 text-sm">
@@ -256,7 +255,7 @@ async function DashboardContent() {
                     />
                   </div>
                 ))}
-              </DetailCarousel>
+              </div>
             ) : (
               <EmptyState
                 title={t(locale, "dashboard.emptyBudgetsTitle")}
@@ -280,7 +279,7 @@ async function DashboardContent() {
           </SaaSCardHeader>
           <SaaSCardContent>
             {data.goals.length ? (
-              <DetailCarousel ariaLabel={t(locale, "nav.goals")} itemClassName="w-[88%] sm:w-[85%] lg:w-[85%]">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {data.goals.map((goal) => {
                   const ratio =
                     goal.targetAmount === 0n
@@ -304,7 +303,7 @@ async function DashboardContent() {
                     </div>
                   );
                 })}
-              </DetailCarousel>
+              </div>
             ) : (
               <EmptyState
                 title={t(locale, "dashboard.emptyGoalsTitle")}
@@ -320,7 +319,7 @@ async function DashboardContent() {
         </SaaSCard>
       </div>
 
-      {/* Accounts */}
+      {/* Accounts (normal grid, not carousel) */}
       <SaaSCard>
         <SaaSCardHeader className="flex-row items-center justify-between">
           <SaaSCardTitle>{t(locale, "nav.accounts")}</SaaSCardTitle>
@@ -330,16 +329,23 @@ async function DashboardContent() {
         </SaaSCardHeader>
         <SaaSCardContent>
           {data.accounts.length ? (
-            <AccountsCarousel
-              accounts={data.accounts.map((account) => ({
-                id: account.id,
-                name: account.name,
-                type: account.type,
-                value: money(account.balance, account.currency, locale, currency),
-                subtitle: label(account.type, locale),
-              }))}
-              editLabel={t(locale, "dashboard.viewAll")}
-            />
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {data.accounts.map((account) => (
+                <Link
+                  key={account.id}
+                  href="/accounts"
+                  className="border border-l-2 border-l-brand border-border bg-card p-4 transition-colors hover:bg-muted/50"
+                >
+                  <p className="text-sm text-muted-foreground">{account.name}</p>
+                  <p className="numeric mt-1 font-display text-lg font-medium">
+                    {money(account.balance, account.currency, locale, currency)}
+                  </p>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {label(account.type, locale)}
+                  </p>
+                </Link>
+              ))}
+            </div>
           ) : (
             <EmptyState
               title={t(locale, "dashboard.emptyAccountsTitle")}
