@@ -49,6 +49,7 @@
   --success: #16A36A;
   --negative: #E45B64;
   --expense: #E45B64;
+  --warning: #A67C2E;
 
   /* Candy accents for tags (Flat Claymorphism, non-brand) */
   --candy-coral: #E45B64;
@@ -165,6 +166,7 @@
   --color-brand-soft: var(--brand-soft);
   --color-positive: var(--positive);
   --color-negative: var(--negative);
+  --color-warning: var(--warning);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-border: var(--sidebar-border);

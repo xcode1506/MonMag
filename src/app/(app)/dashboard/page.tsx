@@ -151,35 +151,35 @@ async function DashboardContent() {
         />
       </section>
 
-      {/* Chart grid */}
-      <div className="chart-grid">
-        <SaaSCard>
-          <SaaSCardHeader>
-            <SaaSCardTitle>{t(locale, "dashboard.cashflow")}</SaaSCardTitle>
-          </SaaSCardHeader>
-          <SaaSCardContent>
-            {trend.length ? (
-              <CashflowChart
-                data={trend}
-                currency={currency}
-                locale={locale}
-                displayCurrency={currency}
-              />
-            ) : (
-              <EmptyState
-                title={t(locale, "dashboard.emptyCashflowTitle")}
-                description={t(locale, "dashboard.emptyCashflowDescription")}
-                icon={ArrowUpRight}
-                action={
-                  <Button asChild>
-                    <Link href="/transactions">{t(locale, "transactions.new")}</Link>
-                  </Button>
-                }
-              />
-            )}
-          </SaaSCardContent>
-        </SaaSCard>
+      {/* Chart grid: Cashflow full-width, then Net flow + Category rank */}
+      <SaaSCard>
+        <SaaSCardHeader>
+          <SaaSCardTitle>{t(locale, "dashboard.cashflow")}</SaaSCardTitle>
+        </SaaSCardHeader>
+        <SaaSCardContent>
+          {trend.length ? (
+            <CashflowChart
+              data={trend}
+              currency={currency}
+              locale={locale}
+              displayCurrency={currency}
+            />
+          ) : (
+            <EmptyState
+              title={t(locale, "dashboard.emptyCashflowTitle")}
+              description={t(locale, "dashboard.emptyCashflowDescription")}
+              icon={ArrowUpRight}
+              action={
+                <Button asChild>
+                  <Link href="/transactions">{t(locale, "transactions.new")}</Link>
+                </Button>
+              }
+            />
+          )}
+        </SaaSCardContent>
+      </SaaSCard>
 
+      <div className="grid gap-6 lg:grid-cols-2">
         <SaaSCard>
           <SaaSCardHeader>
             <SaaSCardTitle>{t(locale, "dashboard.netFlow")}</SaaSCardTitle>
@@ -201,7 +201,7 @@ async function DashboardContent() {
           </SaaSCardContent>
         </SaaSCard>
 
-        <SaaSCard className="xl:col-span-2">
+        <SaaSCard>
           <SaaSCardHeader>
             <SaaSCardTitle>{t(locale, "dashboard.categoryRank")}</SaaSCardTitle>
           </SaaSCardHeader>
@@ -250,7 +250,7 @@ async function DashboardContent() {
                         budget.state === "exceeded"
                           ? "bg-negative"
                           : budget.state === "warning"
-                            ? "bg-[#a67c2e]"
+                            ? "bg-warning"
                             : undefined
                       }
                     />
