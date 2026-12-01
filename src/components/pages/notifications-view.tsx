@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
+import { DetailCarousel } from "@/components/ui/detail-carousel";
 import { t, type Locale } from "@/lib/i18n";
 import { date, label, tone } from "@/lib/ui";
 
@@ -55,12 +56,11 @@ export function NotificationsView({
       />
 
       {rows.length ? (
-        <Card>
-          <CardContent className="divide-y p-0">
+        <DetailCarousel ariaLabel={t(locale, "notifications.heading")} itemClassName="w-[92%] sm:w-[85%] lg:w-[calc(50%-0.5rem)]">
             {rows.map((item) => (
               <div
                 key={item.id}
-                className={`flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between ${
+                className={`flex flex-col gap-3 rounded-lg border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-start sm:justify-between ${
                   item.read ? "" : "bg-brand/5"
                 }`}
               >
@@ -95,8 +95,7 @@ export function NotificationsView({
                 ) : null}
               </div>
             ))}
-          </CardContent>
-        </Card>
+        </DetailCarousel>
       ) : (
         <EmptyState
           title={t(locale, "notifications.empty")}

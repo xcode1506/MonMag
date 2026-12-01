@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Modal } from "@/components/ui/modal";
+import { DetailCarousel } from "@/components/ui/detail-carousel";
 import { PageHeader } from "@/components/ui/page-header";
 import { parseDateInput } from "@/lib/date";
 import { t, type Locale } from "@/lib/i18n";
@@ -111,12 +112,11 @@ export function RecurringView({
             </div>
           </div>
 
-          <Card>
-            <CardContent className="divide-y p-0">
+          <DetailCarousel ariaLabel={t(locale, "recurring.heading")} itemClassName="w-[92%] sm:w-[85%] lg:w-[calc(50%-0.5rem)]">
               {rows.map((rule) => (
                 <div
                   key={rule.id}
-                  className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-4 rounded-lg border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex min-w-0 items-start gap-3">
                     <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-button)] bg-brand/10 text-brand" aria-hidden="true">
@@ -173,8 +173,7 @@ export function RecurringView({
                   </div>
                 </div>
               ))}
-            </CardContent>
-          </Card>
+          </DetailCarousel>
         </>
       ) : (
         <EmptyState

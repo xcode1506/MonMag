@@ -10,6 +10,7 @@ import { PageSkeleton } from "@/components/ui/page-skeleton";
 import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatCard } from "@/components/ui/stat-card";
+import { DetailCarousel } from "@/components/ui/detail-carousel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireUser } from "@/lib/auth";
@@ -63,7 +64,7 @@ async function ReportsContent() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <DetailCarousel ariaLabel={t(locale, "reports.heading")} itemClassName="w-[88%] sm:w-[85%] lg:w-[calc(25%-0.75rem)]">
         <StatCard
           label={`${t(locale, "dashboard.income")} · ${t(locale, "common.thisMonth")}`}
           value={money(data.monthSummary.income, currency, locale, currency)}
@@ -90,7 +91,7 @@ async function ReportsContent() {
           hint={t(locale, "dashboard.netWorthHint")}
           icon={Wallet}
         />
-      </div>
+      </DetailCarousel>
 
       <div className="chart-grid">
         <Card>

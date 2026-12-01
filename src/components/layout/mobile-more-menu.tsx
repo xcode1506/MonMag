@@ -55,7 +55,7 @@ export function MobileMoreMenu({ locale, unread }: { locale: Locale; unread: num
                   <Icon className="size-4 text-muted-foreground" aria-hidden="true" />
                   <span className="flex-1">{t(locale, item.label)}</span>
                   {item.href === "/notifications" && unread > 0 ? (
-                    <span className="numeric rounded-full bg-brand px-1.5 py-0.5 text-[10px] font-semibold text-brand-foreground">
+                    <span className="numeric rounded-full bg-brand px-1.5 py-0.5 text-xs font-semibold text-brand-foreground">
                       {unread > 99 ? "99+" : unread}
                     </span>
                   ) : null}

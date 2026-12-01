@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Modal } from "@/components/ui/modal";
+import { DetailCarousel } from "@/components/ui/detail-carousel";
 import { PageHeader } from "@/components/ui/page-header";
 import { Progress } from "@/components/ui/progress";
 import { t, type Locale } from "@/lib/i18n";
@@ -66,7 +67,7 @@ export function BudgetsView({
       />
 
       {rows.length ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <DetailCarousel ariaLabel={t(locale, "budgets.heading")} itemClassName="w-[88%] sm:w-[85%] lg:w-[calc(33.333%-0.67rem)]">
           {rows.map((budget) => (
             <Card key={budget.id}>
               <CardContent className="space-y-4 p-5">
@@ -104,7 +105,7 @@ export function BudgetsView({
               </CardContent>
             </Card>
           ))}
-        </div>
+        </DetailCarousel>
       ) : (
         <EmptyState
           title={t(locale, "budgets.empty")}

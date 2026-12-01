@@ -1,19 +1,14 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Atkinson_Hyperlegible } from "next/font/google";
 import "./globals.css";
 import { AppToaster } from "@/components/providers/toaster";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
-const inter = Inter({
+const atkinson = Atkinson_Hyperlegible({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "700"],
+  variable: "--font-atkinson",
   display: "swap",
 });
 
@@ -26,18 +21,23 @@ export const metadata: Metadata = {
     "Track transactions, accounts, budgets, savings goals and debts in one clear, private workspace.",
   applicationName: "MonMag",
   robots: { index: false, follow: false },
+  icons: {
+    icon: "/monmag-logo.png",
+    shortcut: "/monmag-logo.png",
+    apple: "/monmag-logo.png",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${atkinson.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <ClerkProvider
           appearance={{
             variables: {
               colorPrimary: "var(--brand)",
               borderRadius: "16px",
-              fontFamily: "var(--font-inter), sans-serif",
+              fontFamily: "var(--font-sans), sans-serif",
               colorBackground: "var(--surface)",
               colorForeground: "var(--foreground)",
               colorMutedForeground: "var(--mist)",

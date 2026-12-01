@@ -39,10 +39,10 @@ export const Select = React.forwardRef<
 ));
 Select.displayName = "Select";
 
-export function FieldError({ message }: { message?: string[] }) {
+export function FieldError({ message, id }: { message?: string[]; id?: string }) {
   if (!message?.length) return null;
   return (
-    <p className="text-xs text-negative" role="alert">
+    <p className="text-xs text-negative" role="alert" id={id}>
       {message.join(" ")}
     </p>
   );

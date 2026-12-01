@@ -14,6 +14,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HeroChartDemo } from "@/components/marketing/hero-chart-demo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useClientLocale } from "@/lib/client-locale";
 import { t } from "@/lib/i18n";
@@ -33,15 +34,6 @@ const GLOBAL_FACTS = [
   { icon: CalendarRange, label: "landing.factTimezone" },
 ] as const;
 
-const HERO_TAGS = [
-  { rotate: "-12", label: "landing.feature2Title", color: "--candy-coral" },
-  { rotate: "-9", label: "landing.feature4Title", color: "--candy-lime" },
-  { rotate: "-6", label: "landing.feature1Title", color: "--candy-sunflower" },
-  { rotate: "6", label: "landing.feature6Title", color: "--candy-violet" },
-  { rotate: "9", label: "landing.feature3Title", color: "--candy-tangerine" },
-  { rotate: "12", label: "landing.feature5Title", color: "--candy-pink" },
-] as const;
-
 export function LandingContent() {
   const locale = useClientLocale();
 
@@ -49,16 +41,9 @@ export function LandingContent() {
     <div className="landing-page">
       <header className="landing-masthead relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8 sm:py-6">
         <Link href="/" className="group flex items-center gap-3">
-          <span className="system-seal" aria-hidden="true">
-            MM
-          </span>
-          <span>
-            <span className="block font-display text-xl font-semibold leading-none tracking-[-0.02em]">
-              MonMag
-            </span>
-            <span className="mt-1 block text-[0.625rem] font-normal uppercase tracking-[0.04em] text-mist">
-              {t(locale, "app.name")} / PRIVATE FINANCE
-            </span>
+          <img src="/monmag-logo.png" alt="MonMag" width={32} height={32} className="system-seal" />
+          <span className="block font-display text-xl font-semibold leading-none tracking-[-0.02em]">
+            MonMag
           </span>
         </Link>
         <nav
@@ -124,80 +109,12 @@ export function LandingContent() {
         </div>
 
         <div className="hero-preview">
-          <div className="hero-tag-cloud" aria-hidden="true">
-            {HERO_TAGS.map((tag) => (
-              <span
-                key={tag.rotate}
-                className="hero-tag"
-                data-rotate={tag.rotate}
-                style={{ background: `var(${tag.color})` }}
-              >
-                {t(locale, tag.label)}
-              </span>
-            ))}
-          </div>
+          
 
-          <div
-            className="console-preview-panel"
-            role="img"
-            aria-label={t(locale, "landing.previewAria")}
-          >
-            <div className="vault-panel border border-border p-4 sm:p-6">
-              <div className="mb-5 flex items-center justify-between gap-3 border-b border-border pb-4">
-                <span className="figure-index">MM / 01</span>
-                <span className="text-[0.625rem] font-normal uppercase tracking-[0.04em] text-mist">
-                  {t(locale, "landing.overview")}
-                </span>
-                <span className="system-seal" aria-hidden="true">
-                  MM
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="text-xs font-normal uppercase tracking-[0.04em] text-mist">
-                    {t(locale, "landing.totalBalance")}
-                  </p>
-                  <p className="numeric mt-1 font-display text-3xl tracking-[-0.02em] sm:text-4xl">
-                    $24,860.50
-                  </p>
-                </div>
-                <span className="rounded-[var(--radius-tag)] bg-indigo-surface px-3 py-1 text-xs font-normal text-candy-sky">
-                  {t(locale, "landing.thisMonth")}
-                </span>
-              </div>
-
-              <dl className="mt-5 divide-y divide-border border-y border-border">
-                <div className="flex items-center justify-between gap-4 py-3">
-                  <dt className="text-xs font-normal text-fog">{t(locale, "transactions.income")}</dt>
-                  <dd className="numeric text-sm font-semibold text-positive">$6,420.00</dd>
-                </div>
-                <div className="flex items-center justify-between gap-4 py-3">
-                  <dt className="text-xs font-normal text-fog">{t(locale, "landing.expenses")}</dt>
-                  <dd className="numeric text-sm font-semibold text-negative">$3,180.25</dd>
-                </div>
-              </dl>
-
-              <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-background/60 p-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold">{t(locale, "landing.monthlyBudget")}</span>
-                  <span className="numeric text-fog">68%</span>
-                </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-[var(--radius-tag)] bg-muted" aria-hidden="true">
-                  <div className="h-full w-[68%] rounded-[var(--radius-tag)] bg-brand" />
-                </div>
-                <p className="numeric mt-2 text-[0.7rem] text-fog">
-                  {t(locale, "landing.leftThisMonth")}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <p className="mt-4 text-center text-[0.7rem] leading-relaxed text-mist">
-            {t(locale, "landing.sampleData")} {t(locale, "landing.previewDisclaimer")}
-          </p>
-        </div>
-      </section>
+          <HeroChartDemo locale={locale} />
+      </div>
+      <p className="mt-4 text-center text-xs leading-relaxed text-mist">{t(locale, "landing.sampleData")} {t(locale, "landing.previewDisclaimer")}</p>
+    </section>
 
       <section
         className="midnight-band-alt relative z-10 border-t border-border"
@@ -215,13 +132,13 @@ export function LandingContent() {
           </div>
 
           <div className="feature-grid">
-            {FEATURES.map((feature, index) => (
+            {FEATURES.map((feature) => (
               <article key={feature.title} className="feature-card vault-panel">
                 <div className="flex items-start justify-between gap-3">
                   <span className="feature-glyph">
                     <feature.icon className="size-5" aria-hidden="true" />
                   </span>
-                  <span className="figure-index">{String(index + 1).padStart(2, "0")}</span>
+                  
                 </div>
                 <h3 className="mt-4 font-display text-lg">{t(locale, feature.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-fog">
@@ -256,9 +173,9 @@ export function LandingContent() {
       </section>
 
       <footer className="relative z-10 border-t border-border">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-6 text-xs text-fog sm:px-8">
-          <p>{t(locale, "landing.footer")}</p>
-          <p className="hidden font-display text-sm text-foreground sm:block">MonMag</p>
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-center gap-2 px-5 py-6 text-xs text-fog sm:px-8">
+          <img src="/monmag-logo.png" alt="MonMag" width={20} height={20} className="h-5 w-5 object-contain" />
+          <p>@ MonMag, 2026</p>
         </div>
       </footer>
     </div>

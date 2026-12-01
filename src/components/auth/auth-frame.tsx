@@ -14,16 +14,12 @@ export function AuthFrame({ children }: { children: React.ReactNode }) {
     <main className="auth-page flex min-h-dvh flex-col bg-background">
       <header className="auth-masthead mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8 sm:py-6">
         <Link href="/" className="group flex items-center gap-3">
-          <span className="system-seal" aria-hidden="true">
-            MM
-          </span>
+          <img src="/monmag-logo.png" alt="MonMag" width={32} height={32} className="system-seal" />
           <span>
             <span className="block font-display text-xl font-semibold leading-none tracking-[-0.02em]">
               MonMag
             </span>
-            <span className="mt-1 block text-[0.625rem] font-normal uppercase tracking-[0.04em] text-mist">
-              {t(locale, "app.name")} / PRIVATE ACCESS
-            </span>
+            
           </span>
         </Link>
         <ThemeToggle />

@@ -6,6 +6,7 @@ import { Globe2, ShieldCheck } from "lucide-react";
 import { SettingsForm } from "@/components/forms/entity-forms";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
+import { DetailCarousel } from "@/components/ui/detail-carousel";
 import { dateLocaleTag, LOCALE_NAMES, localeOf, t, type Locale } from "@/lib/i18n";
 
 export function SettingsView({
@@ -47,7 +48,7 @@ export function SettingsView({
           </CardContent>
         </Card>
 
-        <div className="space-y-6">
+        <DetailCarousel ariaLabel={t(locale, "settings.heading")} itemClassName="w-full lg:w-[calc(50%-0.5rem)]">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -87,7 +88,7 @@ export function SettingsView({
               <p className="pt-2 text-xs">{t(locale, "settings.previewLocale")}: {dateLocaleTag(locale)}</p>
             </CardContent>
           </Card>
-        </div>
+        </DetailCarousel>
       </div>
     </div>
   );

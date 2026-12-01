@@ -50,6 +50,7 @@ interface AppChromeProps {
 export function AppChrome({ children, name, email, locale, unread }: AppChromeProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [sidebarExpanded, setSidebarExpanded] = React.useState(false);
   const currentSection = navItems.find(
     (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
   );
@@ -57,25 +58,31 @@ export function AppChrome({ children, name, email, locale, unread }: AppChromePr
 
   const sidebar = (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
-      <div className="flex h-20 items-center gap-3 border-b border-sidebar-border px-5">
+      <div className="app-sidebar-brand">
         <div className="app-brandmark" aria-hidden="true">
-          <span>MM</span>
+          <img src="/monmag-logo.png" alt="MonMag" width={32} height={32} />
         </div>
-        <div className="min-w-0">
-          <p className="font-display text-xl font-semibold leading-none tracking-tight">
+        <div className="app-sidebar-brand-text min-w-0">
+          <p className="font-display text-lg font-semibold leading-none tracking-tight">
             {t(locale, "app.name")}
           </p>
-          <p className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-sidebar-muted">
-            PRIVATE
-          </p>
+          
         </div>
+        <button
+          type="button"
+          aria-label="Toggle sidebar"
+          className="app-sidebar-toggle ml-auto shrink-0 rounded-lg p-1.5 text-sidebar-muted transition-colors hover:bg-sidebar-hover hover:text-sidebar-foreground"
+          onClick={() => setSidebarExpanded(!sidebarExpanded)}
+        >
+          <Menu className="size-4" />
+        </button>
       </div>
 
       <nav
         aria-label={t(locale, "aria.primaryNavigation")}
-        className="flex-1 space-y-0.5 overflow-y-auto px-3 py-5"
+        className="app-sidebar-nav flex-1 space-y-0.5"
       >
-        <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-sidebar-muted">
+        <p className="app-sidebar-nav-section px-3 pb-2 text-xs font-semibold uppercase tracking-[0.18em] text-sidebar-muted">
           {t(locale, "app.category")}
         </p>
         {navItems.map((item, index) => {
@@ -84,7 +91,7 @@ export function AppChrome({ children, name, email, locale, unread }: AppChromePr
           return (
             <React.Fragment key={item.href}>
               {index === 4 || index === 8 ? (
-                <div className="mx-3 my-3 border-t border-sidebar-border" aria-hidden="true" />
+                <div className="app-sidebar-separator" aria-hidden="true" />
               ) : null}
               <Link
                 href={item.href}
@@ -100,9 +107,9 @@ export function AppChrome({ children, name, email, locale, unread }: AppChromePr
                 )}
               >
                 <Icon className="size-4 shrink-0" aria-hidden="true" />
-                <span className="flex-1">{t(locale, item.label)}</span>
+                <span className="app-nav-label flex-1">{t(locale, item.label)}</span>
                 {item.href === "/notifications" && unread > 0 ? (
-                  <span className="rounded-full bg-brand px-1.5 py-0.5 text-[10px] font-semibold text-brand-foreground">
+                  <span className="rounded-full bg-brand px-1.5 py-0.5 text-xs font-semibold text-brand-foreground">
                     {unread > 99 ? "99+" : unread}
                   </span>
                 ) : null}
@@ -112,12 +119,12 @@ export function AppChrome({ children, name, email, locale, unread }: AppChromePr
         })}
       </nav>
 
-      <div className="border-t border-sidebar-border p-4">
+      <div className="app-sidebar-footer border-t border-sidebar-border p-4">
         <div className="flex items-center gap-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-full border border-sidebar-border bg-sidebar-active font-display text-sm text-sidebar-strong">
             {name.trim().charAt(0).toUpperCase() || "M"}
           </span>
-          <span className="min-w-0">
+          <span className="app-sidebar-footer-text min-w-0">
             <span className="block truncate text-sm font-medium">{name}</span>
             <span className="block truncate text-xs text-sidebar-muted">{email}</span>
           </span>
@@ -127,8 +134,8 @@ export function AppChrome({ children, name, email, locale, unread }: AppChromePr
   );
 
   return (
-    <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh border-r border-sidebar-border lg:block">
+    <div className="app-layout">
+      <aside className={`app-sidebar hidden lg:flex${sidebarExpanded ? " expanded" : ""}`}>
         {sidebar}
       </aside>
 
@@ -158,14 +165,7 @@ export function AppChrome({ children, name, email, locale, unread }: AppChromePr
             <Menu className="size-5" />
           </button>
           <div className="min-w-0 flex-1">
-            <p className="header-context">
-              <span>{t(locale, "app.name")}</span>
-              <span className="header-context-divider" aria-hidden="true">/</span>
-              <span className="truncate">{currentLabel}</span>
-            </p>
-            <p className="mt-1 truncate text-[11px] text-muted-foreground">
-              {t(locale, "app.tagline")}
-            </p>
+            <p className="header-context truncate">{currentLabel}</p>
           </div>
           <ThemeToggle locale={locale} />
           <Link
