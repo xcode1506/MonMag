@@ -740,7 +740,7 @@ body {
   .hero-preview {
     position: relative;
     isolation: isolate;
-    padding: clamp(2rem, 5vw, 4rem);
+    padding: clamp(1rem, 2vw, 1.5rem);
   }
 
   .console-preview-panel {
@@ -815,7 +815,7 @@ body {
 
   .hero-chart-figure {
     width: 100%;
-    height: clamp(260px, 36vh, 360px);
+    height: clamp(320px, 42vh, 460px);
   }
 
   .hero-chart-footer {

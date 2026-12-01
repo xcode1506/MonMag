@@ -161,7 +161,7 @@ export function LandingContent() {
                 {t(locale, "landing.ctaText")}
               </p>
             </div>
-            <Button asChild size="lg" variant="outline" className="button-on-band min-h-11 shrink-0">
+            <Button asChild size="lg" className="min-h-11 shrink-0">
               <Link href="/sign-up">
                 {t(locale, "landing.ctaStart")}
                 <ArrowRight aria-hidden="true" />

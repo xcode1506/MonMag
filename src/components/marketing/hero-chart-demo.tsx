@@ -64,8 +64,12 @@ export function HeroChartDemo({ locale = "en" }: { locale?: string }) {
           <AreaChart data={DEMO_DATA} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="heroIncomeGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--brand)" stopOpacity={0.18} />
-                <stop offset="100%" stopColor="var(--brand)" stopOpacity={0.02} />
+                <stop offset="0%" stopColor="var(--positive)" stopOpacity={0.22} />
+                <stop offset="100%" stopColor="var(--positive)" stopOpacity={0.02} />
+              </linearGradient>
+              <linearGradient id="heroExpenseGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--negative)" stopOpacity={0.18} />
+                <stop offset="100%" stopColor="var(--negative)" stopOpacity={0.02} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.12} />
@@ -77,12 +81,12 @@ export function HeroChartDemo({ locale = "en" }: { locale?: string }) {
               type="monotone"
               dataKey="income"
               name={t(locale, "transactions.income")}
-              stroke="var(--brand)"
+              stroke="var(--positive)"
               fill="url(#heroIncomeGrad)"
               fillOpacity={1}
               strokeWidth={2}
               dot={false}
-              activeDot={{ r: 4, strokeWidth: 0 }}
+              activeDot={{ r: 4, strokeWidth: 0, fill: "var(--positive)" }}
               isAnimationActive={mounted && !reducedMotion}
               animationDuration={1000}
               animationEasing="ease-out"
@@ -91,12 +95,13 @@ export function HeroChartDemo({ locale = "en" }: { locale?: string }) {
               type="monotone"
               dataKey="expense"
               name={t(locale, "dashboard.expense")}
-              stroke="var(--brand-accent)"
-              fill="var(--brand-accent)"
-              fillOpacity={0.08}
+              stroke="var(--negative)"
+              fill="url(#heroExpenseGrad)"
+              fillOpacity={1}
               strokeWidth={2}
               strokeDasharray="4 3"
               dot={false}
+              activeDot={{ r: 4, strokeWidth: 0, fill: "var(--negative)" }}
               isAnimationActive={mounted && !reducedMotion}
               animationDuration={1000}
               animationEasing="ease-out"
