@@ -65,9 +65,6 @@ export function AppChrome({ children, name, email, locale, unread }: AppChromePr
           <p className="font-display text-xl font-semibold leading-none tracking-tight">
             {t(locale, "app.name")}
           </p>
-          <p className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] text-sidebar-muted">
-            PRIVATE
-          </p>
         </div>
       </div>
 
