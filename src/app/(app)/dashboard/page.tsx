@@ -145,35 +145,35 @@ async function DashboardContent() {
       </section>
 
             <section aria-label={t(locale, "dashboard.heading", { name: user.fullName.split(" ")[0] })}>
-        <DetailCarousel ariaLabel={t(locale, "dashboard.heading", { name: user.fullName.split(" ")[0] })} itemClassName="w-[85%] sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]">
-          <SaaSCard className="h-full"><SaaSCardContent className="p-0"><FocusFigure
+        <div className="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border lg:grid-cols-4">
+          <FocusFigure
             index={1}
             label={t(locale, "dashboard.onHand")}
             value={money(data.netWorth.total, currency, locale, currency)}
             hint={`${t(locale, "nav.debts")} ${money(data.totalDebt, currency, locale, currency)}`}
-          /></SaaSCardContent></SaaSCard>
-          <SaaSCard className="h-full"><SaaSCardContent className="p-0"><FocusFigure
+          />
+          <FocusFigure
             index={2}
             label={t(locale, "dashboard.earned")}
             value={money(data.monthSummary.income, currency, locale, currency)}
             hint={t(locale, "common.thisMonth")}
             tone="positive"
-          /></SaaSCardContent></SaaSCard>
-          <SaaSCard className="h-full"><SaaSCardContent className="p-0"><FocusFigure
+          />
+          <FocusFigure
             index={3}
             label={t(locale, "dashboard.spent")}
             value={money(data.monthSummary.expense, currency, locale, currency)}
             hint={t(locale, "common.thisMonth")}
             tone="negative"
-          /></SaaSCardContent></SaaSCard>
-          <SaaSCard className="h-full"><SaaSCardContent className="p-0"><FocusFigure
+          />
+          <FocusFigure
             index={4}
             label={t(locale, "dashboard.saved")}
             value={money(data.monthSummary.net, currency, locale, currency)}
             hint={`${t(locale, "dashboard.savingsRate")} ${data.monthSummary.savingsRate}%`}
             tone={data.monthSummary.net >= 0n ? "positive" : "negative"}
-          /></SaaSCardContent></SaaSCard>
-        </DetailCarousel>
+          />
+        </div>
       </section>
 
       <div className="chart-grid">
