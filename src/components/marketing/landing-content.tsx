@@ -168,7 +168,7 @@ export function LandingContent() {
       <footer className="relative z-10 border-t border-border" style={{ background: "var(--background)" }}>
         <div className="mx-auto flex w-full max-w-6xl items-center justify-center gap-2 px-5 py-6 text-xs text-fog sm:px-8">
           <img src="/monmag-logo.png" alt="MonMag" width={20} height={20} className="h-5 w-5 object-contain" />
-          <p>@ MonMag, 2026</p>
+          <p>© MonMag, 2026</p>
         </div>
       </footer>
     </div>
