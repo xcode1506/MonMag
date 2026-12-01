@@ -7,13 +7,21 @@ import {
   CategoryRankingChart,
   NetTrendChart,
 } from "@/components/charts/charts";
-import { PageSkeleton } from "@/components/ui/page-skeleton";
-import { PageHeader } from "@/components/ui/page-header";
-import { EmptyState } from "@/components/ui/empty-state";
+import { AccountsCarousel } from "@/components/dashboard/accounts-carousel";
+import { DetailCarousel } from "@/components/ui/detail-carousel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { SaaSCard, SaaSCardContent, SaaSCardHeader, SaaSCardTitle } from "@/components/ui/saa-s-template";
+import { EmptyState } from "@/components/ui/empty-state";
+import { FocusFigure } from "@/components/ui/focus-figure";
+import { PageHeader } from "@/components/ui/page-header";
+import { PageSkeleton } from "@/components/ui/page-skeleton";
 import { Progress } from "@/components/ui/progress";
+import {
+  SaaSCard,
+  SaaSCardContent,
+  SaaSCardHeader,
+  SaaSCardTitle,
+} from "@/components/ui/saa-s-template";
 import { requireUser } from "@/lib/auth";
 import { formatDate } from "@/lib/date";
 import { nextActionFor } from "@/lib/dashboard-focus";
@@ -24,42 +32,6 @@ import {
 import { dateLocaleTag, t } from "@/lib/i18n";
 import { getDashboardData } from "@/lib/services/dashboard";
 import { amountInput, label, localeOf, money, percent } from "@/lib/ui";
-import { AccountsCarousel } from "@/components/dashboard/accounts-carousel";
-import { DetailCarousel } from "@/components/ui/detail-carousel";
-
-function FocusFigure({
-  index,
-  label,
-  value,
-  hint,
-  tone = "default",
-}: {
-  index: number;
-  label: string;
-  value: string;
-  hint: string;
-  tone?: "default" | "positive" | "negative";
-}) {
-  return (
-    <div className="bg-card px-4 py-4 sm:px-5 sm:py-5">
-      <div className="flex items-center justify-between gap-2">
-        <p className="figure-index">{String(index).padStart(2, "0")}</p>
-        <span className="h-px w-6 bg-border" aria-hidden="true" />
-      </div>
-      <p className="mt-2 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
-        {label}
-      </p>
-      <p
-        className={`numeric mt-2 truncate font-display text-2xl font-medium tracking-tight sm:text-3xl ${
-          tone === "positive" ? "text-positive" : tone === "negative" ? "text-negative" : ""
-        }`}
-      >
-        {value}
-      </p>
-      <p className="mt-1 truncate text-xs text-muted-foreground">{hint}</p>
-    </div>
-  );
-}
 
 async function DashboardContent() {
   "use cache: private";
@@ -70,6 +42,7 @@ async function DashboardContent() {
   const currency = user.preferredCurrency;
   const timezone = user.timezone;
   const data = await getDashboardData(user.id);
+
   const nextAction = nextActionFor({
     accountCount: data.accounts.length,
     unreadNotifications: data.unreadNotifications,
@@ -100,7 +73,9 @@ async function DashboardContent() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t(locale, "nav.dashboard")}
+      {/* Header actions */}
+      <PageHeader
+        title={t(locale, "nav.dashboard")}
         actions={
           <>
             <Button asChild variant="outline">
@@ -119,10 +94,8 @@ async function DashboardContent() {
         }
       />
 
-      <section
-        aria-label={t(locale, "dashboard.nextMove")}
-        className="next-move-band"
-      >
+      {/* Next move band */}
+      <section aria-label={t(locale, "dashboard.nextMove")} className="next-move-band">
         <div className="flex items-center gap-3">
           <span className="flex size-9 shrink-0 items-center justify-center border border-current">
             <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -144,38 +117,41 @@ async function DashboardContent() {
         </Button>
       </section>
 
-            <section aria-label={t(locale, "dashboard.heading", { name: user.fullName.split(" ")[0] })}>
-        <div className="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border lg:grid-cols-4">
-          <FocusFigure
-            index={1}
-            label={t(locale, "dashboard.onHand")}
-            value={money(data.netWorth.total, currency, locale, currency)}
-            hint={`${t(locale, "nav.debts")} ${money(data.totalDebt, currency, locale, currency)}`}
-          />
-          <FocusFigure
-            index={2}
-            label={t(locale, "dashboard.earned")}
-            value={money(data.monthSummary.income, currency, locale, currency)}
-            hint={t(locale, "common.thisMonth")}
-            tone="positive"
-          />
-          <FocusFigure
-            index={3}
-            label={t(locale, "dashboard.spent")}
-            value={money(data.monthSummary.expense, currency, locale, currency)}
-            hint={t(locale, "common.thisMonth")}
-            tone="negative"
-          />
-          <FocusFigure
-            index={4}
-            label={t(locale, "dashboard.saved")}
-            value={money(data.monthSummary.net, currency, locale, currency)}
-            hint={`${t(locale, "dashboard.savingsRate")} ${data.monthSummary.savingsRate}%`}
-            tone={data.monthSummary.net >= 0n ? "positive" : "negative"}
-          />
-        </div>
+      {/* KPI grid */}
+      <section
+        aria-label={t(locale, "dashboard.heading", { name: user.fullName.split(" ")[0] })}
+        className="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border lg:grid-cols-4"
+      >
+        <FocusFigure
+          index="01"
+          label={t(locale, "dashboard.onHand")}
+          value={money(data.netWorth.total, currency, locale, currency)}
+          hint={`${t(locale, "nav.debts")} · ${money(data.totalDebt, currency, locale, currency)}`}
+        />
+        <FocusFigure
+          index="02"
+          label={t(locale, "dashboard.earned")}
+          value={money(data.monthSummary.income, currency, locale, currency)}
+          hint={t(locale, "common.thisMonth")}
+          tone="positive"
+        />
+        <FocusFigure
+          index="03"
+          label={t(locale, "dashboard.spent")}
+          value={money(data.monthSummary.expense, currency, locale, currency)}
+          hint={t(locale, "common.thisMonth")}
+          tone="negative"
+        />
+        <FocusFigure
+          index="04"
+          label={t(locale, "dashboard.saved")}
+          value={money(data.monthSummary.net, currency, locale, currency)}
+          hint={`${t(locale, "dashboard.savingsRate")} · ${data.monthSummary.savingsRate}%`}
+          tone={data.monthSummary.net >= 0n ? "positive" : "negative"}
+        />
       </section>
 
+      {/* Chart grid */}
       <div className="chart-grid">
         <SaaSCard>
           <SaaSCardHeader>
@@ -247,6 +223,7 @@ async function DashboardContent() {
         </SaaSCard>
       </div>
 
+      {/* Budgets & Goals */}
       <div className="grid gap-6 lg:grid-cols-2">
         <SaaSCard>
           <SaaSCardHeader className="flex-row items-center justify-between">
@@ -255,11 +232,11 @@ async function DashboardContent() {
               <Link href="/budgets">{t(locale, "dashboard.viewAll")}</Link>
             </Button>
           </SaaSCardHeader>
-                    <SaaSCardContent>
+          <SaaSCardContent>
             {data.budgets.length ? (
               <DetailCarousel ariaLabel={t(locale, "nav.budgets")} itemClassName="w-[88%] sm:w-[85%] lg:w-[85%]">
                 {data.budgets.map((budget) => (
-                  <div key={budget.id} className="space-y-3 rounded-lg border border-border bg-card/50 p-4 h-full">
+                  <div key={budget.id} className="h-full space-y-3 rounded-lg border border-border bg-card/50 p-4">
                     <div className="flex items-center justify-between gap-3 text-sm">
                       <span className="font-medium truncate">{budget.name}</span>
                       <span className="numeric text-muted-foreground text-xs shrink-0">
@@ -301,7 +278,7 @@ async function DashboardContent() {
               <Link href="/goals">{t(locale, "dashboard.viewAll")}</Link>
             </Button>
           </SaaSCardHeader>
-                    <SaaSCardContent>
+          <SaaSCardContent>
             {data.goals.length ? (
               <DetailCarousel ariaLabel={t(locale, "nav.goals")} itemClassName="w-[88%] sm:w-[85%] lg:w-[85%]">
                 {data.goals.map((goal) => {
@@ -310,7 +287,7 @@ async function DashboardContent() {
                       ? 0
                       : Number((goal.currentAmount * 100n) / goal.targetAmount);
                   return (
-                    <div key={goal.id} className="space-y-3 rounded-lg border border-border bg-card/50 p-4 h-full">
+                    <div key={goal.id} className="h-full space-y-3 rounded-lg border border-border bg-card/50 p-4">
                       <div className="flex items-center justify-between gap-3 text-sm">
                         <span className="flex items-center gap-2 font-medium truncate">
                           <PiggyBank className="size-4 text-brand shrink-0" aria-hidden="true" />
@@ -343,6 +320,7 @@ async function DashboardContent() {
         </SaaSCard>
       </div>
 
+      {/* Accounts */}
       <SaaSCard>
         <SaaSCardHeader className="flex-row items-center justify-between">
           <SaaSCardTitle>{t(locale, "nav.accounts")}</SaaSCardTitle>
@@ -362,7 +340,6 @@ async function DashboardContent() {
               }))}
               editLabel={t(locale, "dashboard.viewAll")}
             />
-          
           ) : (
             <EmptyState
               title={t(locale, "dashboard.emptyAccountsTitle")}
@@ -376,6 +353,8 @@ async function DashboardContent() {
           )}
         </SaaSCardContent>
       </SaaSCard>
+
+      {/* Footer info */}
       <p className="text-center text-xs text-muted-foreground">
         {formatDate(new Date(), locale, timezone)} · {t(locale, "settings.timezone")}: {timezone}
       </p>
