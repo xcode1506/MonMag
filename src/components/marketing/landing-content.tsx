@@ -113,7 +113,6 @@ export function LandingContent() {
 
           <HeroChartDemo locale={locale} />
       </div>
-      <p className="mt-4 text-center text-xs leading-relaxed text-mist">{t(locale, "landing.sampleData")} {t(locale, "landing.previewDisclaimer")}</p>
     </section>
 
       <section
