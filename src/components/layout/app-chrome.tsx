@@ -59,7 +59,7 @@ export function AppChrome({ children, name, email, locale, unread }: AppChromePr
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex h-20 items-center gap-3 border-b border-sidebar-border px-5">
         <div className="app-brandmark" aria-hidden="true">
-          <span>MM</span>
+          <img src="/monmag-logo.png" alt="MonMag" width={32} height={32} />
         </div>
         <div className="min-w-0">
           <p className="font-display text-xl font-semibold leading-none tracking-tight">
@@ -159,12 +159,7 @@ export function AppChrome({ children, name, email, locale, unread }: AppChromePr
           </button>
           <div className="min-w-0 flex-1">
             <p className="header-context">
-              <span>{t(locale, "app.name")}</span>
-              <span className="header-context-divider" aria-hidden="true">/</span>
               <span className="truncate">{currentLabel}</span>
-            </p>
-            <p className="mt-1 truncate text-[11px] text-muted-foreground">
-              {t(locale, "app.tagline")}
             </p>
           </div>
           <ThemeToggle locale={locale} />
