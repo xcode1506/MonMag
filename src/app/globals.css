@@ -942,7 +942,7 @@ body {
     border: 1px solid var(--border);
     border-radius: var(--radius-container);
     background: var(--surface);
-    padding: clamp(1rem, 3vw, 2rem);
+    padding: clamp(0.75rem, 2vw, 1.25rem);
     box-shadow: var(--shadow-md);
   }
 
