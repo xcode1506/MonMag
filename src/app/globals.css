@@ -740,7 +740,7 @@ body {
   .hero-preview {
     position: relative;
     isolation: isolate;
-    padding: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(2rem, 5vw, 4rem);
   }
 
   .console-preview-panel {
@@ -815,7 +815,7 @@ body {
 
   .hero-chart-figure {
     width: 100%;
-    height: clamp(180px, 28vh, 260px);
+    height: clamp(260px, 36vh, 360px);
   }
 
   .hero-chart-footer {
@@ -883,6 +883,13 @@ body {
   .feature-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
+  }
+
+  /* desktop: 2 rows x 3 columns */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--element-gap);
   }
 
   /* horizontal slide presentation on small screens */
