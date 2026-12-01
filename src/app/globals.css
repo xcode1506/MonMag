@@ -1319,22 +1319,3 @@ body {
     }
   }
 }
-
-/* Sidebar wave effect */
-@keyframes sidebar-wave {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-3px) rotate(2deg); }
-}
-.app-sidebar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 44px;
-  pointer-events: none;
-  background: radial-gradient(24px 24px at 50% 100%, var(--sidebar-active) 0 24px, transparent 24px) repeat-x;
-  background-size: 48px 44px;
-  animation: sidebar-wave 2.4s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) { .app-sidebar::after { animation: none; } }
