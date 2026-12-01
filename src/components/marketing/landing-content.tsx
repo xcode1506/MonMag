@@ -51,7 +51,7 @@ export function LandingContent() {
           className="flex items-center gap-2 sm:gap-3"
         >
           <ThemeToggle />
-          <Button asChild variant="ghost" className="min-h-11">
+          <Button asChild variant="ghost" className="min-h-11 font-semibold shadow-[0_4px_14px_rgba(23,70,209,0.25)] hover:shadow-[0_6px_20px_rgba(23,70,209,0.35)]">
             <Link href="/sign-in">{t(locale, "landing.navSignIn")}</Link>
           </Button>
         </nav>
@@ -94,7 +94,7 @@ export function LandingContent() {
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="min-h-11">
+            <Button asChild size="lg" variant="outline" className="min-h-11 font-semibold shadow-[0_4px_14px_rgba(23,70,209,0.25)] hover:shadow-[0_6px_20px_rgba(23,70,209,0.35)]">
               <Link href="/sign-in">{t(locale, "landing.navSignIn")}</Link>
             </Button>
           </div>
