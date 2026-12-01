@@ -116,7 +116,8 @@ export function LandingContent() {
     </section>
 
       <section
-        className="midnight-band relative z-10"
+        className="relative z-10"
+        style={{ background: "#FFFFFF" }}
         aria-labelledby="features-title"
       >
         <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
