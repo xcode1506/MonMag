@@ -154,7 +154,6 @@ export function LandingContent() {
         <div className="mx-auto w-full max-w-6xl px-5 pb-14 sm:px-8 sm:pb-20">
           <div className="console-cta-band">
             <div>
-              <p className="eyebrow">{t(locale, "app.name")}</p>
               <h2 id="cta-title" className="section-title mt-3">
                 {t(locale, "landing.ctaTitle")}
               </h2>
