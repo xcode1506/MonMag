@@ -3,7 +3,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 function Card({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card" className={cn("vault-panel rounded-lg border border-border bg-card text-card-foreground shadow-sm transition-all duration-200 motion-reduce:transition-none", className)} {...props} />;
+  return <div data-slot="card" className={cn("vault-panel", className)} {...props} />;
 }
 
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
