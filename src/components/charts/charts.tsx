@@ -76,8 +76,8 @@ export function CashflowChart({
             type="monotone"
             dataKey="income"
             name={t(locale, "dashboard.income")}
-            stroke="var(--brand)"
-            fill="var(--brand)"
+            stroke="var(--positive)"
+            fill="var(--positive)"
             fillOpacity={0.16}
             strokeWidth={2}
             isAnimationActive={false}
@@ -86,8 +86,8 @@ export function CashflowChart({
             type="monotone"
             dataKey="expense"
             name={t(locale, "dashboard.expense")}
-            stroke="var(--brand-accent)"
-            fill="var(--brand-accent)"
+            stroke="var(--negative)"
+            fill="var(--negative)"
             fillOpacity={0.12}
             strokeWidth={2}
             isAnimationActive={false}

@@ -40,11 +40,7 @@ function FocusFigure({
 }) {
   return (
     <div className="bg-card px-4 py-4 sm:px-5 sm:py-5">
-      <div className="flex items-center justify-between gap-2">
-        <p className="figure-index">{String(index).padStart(2, "0")}</p>
-        <span className="h-px w-6 bg-border" aria-hidden="true" />
-      </div>
-      <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+<p className="mt-2 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
         {label}
       </p>
       <p
@@ -99,10 +95,7 @@ async function DashboardContent() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={t(locale, "dashboard.heading", {
-          name: user.fullName.split(" ")[0],
-        })}
-        description={t(locale, "dashboard.subheading")}
+        title={t(locale, "nav.dashboard")}
         actions={
           <>
             <Button asChild variant="outline">
